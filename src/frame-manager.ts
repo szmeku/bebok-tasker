@@ -9,8 +9,6 @@ export class FrameManager {
   private activeFrameIndex: number = 0;
   private frames: Frame[] = [];
   private editor: Editor | null = null;
-  private fullText: string = '';
-  private isApplyingView: boolean = false;
 
   setEditor(editor: Editor) {
     this.editor = editor;
@@ -20,7 +18,6 @@ export class FrameManager {
   refreshFrames() {
     if (!this.editor) return;
     const text = this.editor.getValue();
-    this.fullText = text;
     this.frames = FrameParser.computeFrames(text);
   }
 
@@ -40,26 +37,6 @@ export class FrameManager {
     if (index >= 0 && index < this.frames.length) {
       this.activeFrameIndex = index;
     }
-  }
-
-  /**
-   * Update frame content when user edits in frame mode
-   */
-  updateFrameContent(newFrameText: string) {
-    if (this.currentMode !== 'frame' || !this.editor) return;
-
-    const frame = this.frames[this.activeFrameIndex];
-    const lines = this.fullText.split('\n');
-    
-    // Replace the frame's lines with new content
-    const newFrameLines = newFrameText.split('\n');
-    lines.splice(frame.startLine, frame.endLine - frame.startLine + 1, ...newFrameLines);
-    
-    // Update full text
-    this.fullText = lines.join('\n');
-    
-    // Recompute frames
-    this.frames = FrameParser.computeFrames(this.fullText);
   }
 
   toggleMode() {
@@ -85,46 +62,26 @@ export class FrameManager {
    * In frame mode, we need to hide lines outside the active frame
    */
   private applyView() {
-    if (!this.editor || this.isApplyingView) return;
+    if (!this.editor) return;
 
-    this.isApplyingView = true;
-
-    try {
-      if (this.currentMode === 'regular') {
-        this.showAllLines();
-      } else {
-        this.showOnlyFrame(this.activeFrameIndex);
-      }
-    } finally {
-      this.isApplyingView = false;
+    if (this.currentMode === 'regular') {
+      // Show everything - remove any hiding
+      this.showAllLines();
+    } else {
+      // Frame mode - show only active frame
+      this.showOnlyFrame(this.activeFrameIndex);
     }
   }
 
   private showAllLines() {
-    if (!this.editor) return;
-    
-    // Restore full text
-    const currentText = this.editor.getValue();
-    if (currentText !== this.fullText) {
-      this.editor.setValue(this.fullText);
-    }
+    // In Obsidian, we can't directly hide lines in the editor
+    // Instead, we'll use a different approach: fold/unfold sections
+    // For now, this is a placeholder - actual implementation will use CodeMirror extensions
   }
 
   private showOnlyFrame(frameIndex: number) {
-    if (!this.editor || frameIndex >= this.frames.length) return;
-
-    const frame = this.frames[frameIndex];
-    const lines = this.fullText.split('\n');
-    
-    // Extract only the active frame's lines
-    const frameLines = lines.slice(frame.startLine, frame.endLine + 1);
-    const frameText = frameLines.join('\n');
-    
-    // Replace editor content with frame-only view
-    this.editor.setValue(frameText);
-    
-    // Move cursor to start
-    this.editor.setCursor({ line: 0, ch: 0 });
+    // Placeholder for frame view implementation
+    // Will use CodeMirror 6 decorations/extensions to hide lines
   }
 
   /**
@@ -132,12 +89,6 @@ export class FrameManager {
    */
   insertNewFrame(): boolean {
     if (!this.editor) return false;
-
-    // Make sure we're in regular mode to see full text
-    const wasInFrameMode = this.currentMode === 'frame';
-    if (wasInFrameMode) {
-      this.switchToRegularView();
-    }
 
     const cursor = this.editor.getCursor();
     const currentLine = cursor.line;
@@ -157,12 +108,15 @@ export class FrameManager {
       pos
     );
 
-    // Refresh frames with updated text
+    // Refresh frames
     this.refreshFrames();
 
     // Switch to frame 0 view
     this.activeFrameIndex = 0;
     this.switchToFrameView(0);
+
+    // Move cursor to top of file
+    this.editor.setCursor({ line: 0, ch: 0 });
 
     return true;
   }
