@@ -79,7 +79,12 @@ export default class OldTasksFramesPlugin extends Plugin {
           new Notice('New frame created');
         }
       },
-      hotkeys: [{ modifiers: ['Ctrl'], key: 'Enter' }],
+      hotkeys: [
+        {
+          modifiers: ['Mod'],
+          key: 'Enter',
+        },
+      ],
     });
 
     // Toggle mode
