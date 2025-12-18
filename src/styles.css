@@ -1,5 +1,12 @@
 /* Old Tasks Frames Plugin Styles */
 
+/* Hide lines outside active frame */
+.old-tasks-hidden-line {
+  display: none !important;
+  height: 0 !important;
+  line-height: 0 !important;
+}
+
 .promotion-list {
   display: flex;
   flex-direction: column;

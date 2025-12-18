@@ -10,11 +10,7 @@ export function createFrameViewExtension(
   isFrameMode: () => boolean
 ) {
   const hideLineDecoration = Decoration.line({
-    attributes: { style: 'display: none;' }
-  });
-
-  const hideMarkerDecoration = Decoration.line({
-    attributes: { style: 'display: none;' }
+    attributes: { class: 'old-tasks-hidden-line' }
   });
 
   return ViewPlugin.fromClass(
@@ -22,21 +18,29 @@ export function createFrameViewExtension(
       decorations: DecorationSet;
 
       constructor(view: EditorView) {
+        console.log('FrameViewExtension: constructor');
         this.decorations = this.buildDecorations(view);
       }
 
       update(update: ViewUpdate) {
-        if (update.docChanged || update.viewportChanged) {
-          this.decorations = this.buildDecorations(update.view);
-        }
+        // Always rebuild decorations on any update to catch mode changes
+        this.decorations = this.buildDecorations(update.view);
       }
 
       buildDecorations(view: EditorView): DecorationSet {
-        if (!isFrameMode()) {
+        const frameMode = isFrameMode();
+        const frame = getActiveFrame();
+        
+        console.log('FrameViewExtension: buildDecorations', { 
+          frameMode, 
+          frame,
+          lines: view.state.doc.lines 
+        });
+
+        if (!frameMode) {
           return Decoration.none;
         }
 
-        const frame = getActiveFrame();
         if (!frame) {
           return Decoration.none;
         }
@@ -55,7 +59,9 @@ export function createFrameViewExtension(
           }
         }
 
-        return builder.finish();
+        const result = builder.finish();
+        console.log('FrameViewExtension: built decorations', result);
+        return result;
       }
     },
     {

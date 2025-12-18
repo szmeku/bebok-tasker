@@ -82,6 +82,7 @@ export class FrameManager {
 
   toggleMode() {
     this.currentMode = this.currentMode === 'regular' ? 'frame' : 'regular';
+    console.log('FrameManager: toggleMode ->', this.currentMode);
     this.applyView();
   }
 
@@ -90,11 +91,13 @@ export class FrameManager {
     if (frameIndex !== undefined) {
       this.setActiveFrame(frameIndex);
     }
+    console.log('FrameManager: switchToFrameView', { mode: this.currentMode, frameIndex: this.activeFrameIndex });
     this.applyView();
   }
 
   switchToRegularView() {
     this.currentMode = 'regular';
+    console.log('FrameManager: switchToRegularView');
     this.applyView();
   }
 

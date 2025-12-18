@@ -46,9 +46,15 @@ export default class OldTasksFramesPlugin extends Plugin {
         () => {
           const frames = this.frameManager.getFrames();
           const index = this.frameManager.getActiveFrameIndex();
-          return frames[index] || null;
+          const frame = frames[index] || null;
+          console.log('Extension getActiveFrame:', { frames: frames.length, index, frame });
+          return frame;
         },
-        () => this.frameManager.getCurrentMode() === 'frame'
+        () => {
+          const mode = this.frameManager.getCurrentMode();
+          console.log('Extension isFrameMode:', mode);
+          return mode === 'frame';
+        }
       ),
     ]);
 
