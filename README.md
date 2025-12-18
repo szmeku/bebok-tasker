@@ -51,7 +51,7 @@ The AI analyzes:
 1. Get API key from [openrouter.ai/keys](https://openrouter.ai/keys)
 2. Go to Settings → Old Tasks Frames
 3. Set Provider: OpenRouter
-4. Base URL: `https://openrouter.ai`
+4. Base URL: `https://openrouter.ai/api/v1`
 5. Model: `anthropic/claude-3.5-sonnet` (or `google/gemini-2.0-flash-exp` for free)
 6. Paste your API key
 
@@ -63,7 +63,7 @@ The plugin tracks when each line was last edited using diff-match-patch. This me
 
 - **AI Provider**: OpenRouter (recommended), Ollama (local), or OpenAI-compatible
 - **AI Base URL**: 
-  - OpenRouter: `https://openrouter.ai`
+  - OpenRouter: `https://openrouter.ai/api/v1`
   - Ollama: `http://localhost:11434`
 - **Model Name**: 
   - OpenRouter: `anthropic/claude-3.5-sonnet`, `google/gemini-2.0-flash-exp`, etc.

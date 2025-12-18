@@ -60,7 +60,7 @@ export interface PluginSettings {
 
 export const DEFAULT_SETTINGS: PluginSettings = {
   aiProvider: 'openrouter',
-  aiBaseUrl: 'https://openrouter.ai',
+  aiBaseUrl: 'https://openrouter.ai/api/v1',
   aiModelName: 'anthropic/claude-3.5-sonnet',
   aiApiKey: '',
   aiMaxTokens: 2000,

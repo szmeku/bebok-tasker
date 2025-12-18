@@ -145,7 +145,7 @@ Respond with ONLY valid JSON in this exact format:
   }
 
   private async requestOpenRouter(prompt: string): Promise<AIResponse> {
-    const url = `${this.settings.aiBaseUrl}/api/v1/chat/completions`;
+    const url = `${this.settings.aiBaseUrl}/chat/completions`;
     
     const requestBody = {
       model: this.settings.aiModelName,
