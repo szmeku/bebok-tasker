@@ -50,14 +50,14 @@ Current frame (Frame 0) tasks:
 
     prompt += `\n\nAnalyze these tasks and suggest which tasks from older frames should be promoted to Frame 0.
 
-IMPORTANT: Be aggressive about promoting tasks. Consider:
-- Duplicates: Promote as reminders if they appear in older frames (they were forgotten/postponed)
-- Related tasks: Promote tasks that are related to current frame tasks
-- Continuations: Promote tasks that continue or depend on current tasks
-- Priority/urgency: Promote any task that seems important
-- Only ignore truly stale/irrelevant/completed tasks
+CRITICAL RULES:
+1. DUPLICATES: If a task in an older frame is identical or very similar to a task in Frame 0, you MUST suggest promoting it with reason "duplicate". This allows the user to merge/remove the duplicate from the older frame.
+2. Related tasks: Promote tasks that are related to current frame tasks
+3. Continuations: Promote tasks that continue or depend on current tasks
+4. Priority/urgency: Promote any task that seems important
+5. Only ignore truly stale/irrelevant/completed tasks that have no relation to Frame 0
 
-When in doubt, PROMOTE rather than ignore. Multiple promotions are encouraged.
+DUPLICATES ARE THE MOST IMPORTANT - always promote them so they can be cleaned up!
 
 Respond with ONLY valid JSON in this exact format:
 {
