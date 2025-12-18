@@ -9,6 +9,7 @@ import {
   Setting,
   TFile,
 } from 'obsidian';
+import { EditorView } from '@codemirror/view';
 import { FrameManager } from './frame-manager';
 import { FrameParser } from './frame-parser';
 import { TaskParser } from './task-parser';
@@ -17,6 +18,7 @@ import { LineTracker } from './line-tracker';
 import { PromotionModal } from './promotion-modal';
 import { SettingsTab } from './settings';
 import { DEFAULT_SETTINGS, PluginSettings, PromotionSuggestion } from './types';
+import { createFrameViewExtension } from './frame-view-extension';
 
 export default class OldTasksFramesPlugin extends Plugin {
   settings: PluginSettings;
@@ -37,6 +39,18 @@ export default class OldTasksFramesPlugin extends Plugin {
     if (metadata?.lineMetadata) {
       this.lineTracker.loadMetadata(metadata.lineMetadata);
     }
+
+    // Register CodeMirror extension for frame view
+    this.registerEditorExtension([
+      createFrameViewExtension(
+        () => {
+          const frames = this.frameManager.getFrames();
+          const index = this.frameManager.getActiveFrameIndex();
+          return frames[index] || null;
+        },
+        () => this.frameManager.getCurrentMode() === 'frame'
+      ),
+    ]);
 
     // Register commands
     this.registerCommands();
@@ -74,9 +88,10 @@ export default class OldTasksFramesPlugin extends Plugin {
       id: 'new-frame',
       name: 'New Frame (clean workspace)',
       editorCallback: (editor: Editor, view: MarkdownView) => {
-        this.frameManager.setEditor(editor);
+        this.frameManager.setEditor(editor, view);
         if (this.frameManager.insertNewFrame()) {
           new Notice('New frame created');
+          this.refreshEditorView(view);
         }
       },
       hotkeys: [{ modifiers: ['Ctrl'], key: 'Enter' }],
@@ -87,10 +102,11 @@ export default class OldTasksFramesPlugin extends Plugin {
       id: 'toggle-mode',
       name: 'Toggle Regular/Frame View',
       editorCallback: (editor: Editor, view: MarkdownView) => {
-        this.frameManager.setEditor(editor);
+        this.frameManager.setEditor(editor, view);
         this.frameManager.toggleMode();
         const mode = this.frameManager.getCurrentMode();
         new Notice(`Switched to ${mode} mode`);
+        this.refreshEditorView(view);
       },
     });
 
@@ -99,8 +115,8 @@ export default class OldTasksFramesPlugin extends Plugin {
       id: 'switch-frame',
       name: 'Switch Frame...',
       editorCallback: (editor: Editor, view: MarkdownView) => {
-        this.frameManager.setEditor(editor);
-        this.showFramePicker();
+        this.frameManager.setEditor(editor, view);
+        this.showFramePicker(view);
       },
     });
 
@@ -109,10 +125,11 @@ export default class OldTasksFramesPlugin extends Plugin {
       id: 'next-frame',
       name: 'Jump to Next/Newer Frame',
       editorCallback: (editor: Editor, view: MarkdownView) => {
-        this.frameManager.setEditor(editor);
+        this.frameManager.setEditor(editor, view);
         if (this.frameManager.goToNewerFrame()) {
           const idx = this.frameManager.getActiveFrameIndex();
           new Notice(`Switched to Frame ${idx}`);
+          this.refreshEditorView(view);
         } else {
           new Notice('Already at newest frame');
         }
@@ -124,10 +141,11 @@ export default class OldTasksFramesPlugin extends Plugin {
       id: 'prev-frame',
       name: 'Jump to Previous/Older Frame',
       editorCallback: (editor: Editor, view: MarkdownView) => {
-        this.frameManager.setEditor(editor);
+        this.frameManager.setEditor(editor, view);
         if (this.frameManager.goToOlderFrame()) {
           const idx = this.frameManager.getActiveFrameIndex();
           new Notice(`Switched to Frame ${idx}`);
+          this.refreshEditorView(view);
         } else {
           new Notice('Already at oldest frame');
         }
@@ -139,13 +157,20 @@ export default class OldTasksFramesPlugin extends Plugin {
       id: 'ai-suggest',
       name: 'AI: Suggest Promotions',
       editorCallback: async (editor: Editor, view: MarkdownView) => {
-        this.frameManager.setEditor(editor);
+        this.frameManager.setEditor(editor, view);
         await this.runAISuggestions(editor);
       },
     });
   }
 
-  private showFramePicker() {
+  private refreshEditorView(view: MarkdownView) {
+    const cmEditor = (view as any).editor?.cm as EditorView;
+    if (cmEditor) {
+      cmEditor.dispatch({});
+    }
+  }
+
+  private showFramePicker(view: MarkdownView) {
     const frames = this.frameManager.getFrames();
     const items = frames.map((frame, idx) => {
       const info = this.frameManager.getFrameInfo(idx);
@@ -160,6 +185,7 @@ export default class OldTasksFramesPlugin extends Plugin {
     const modal = new FramePickerModal(this.app, items, (index: number) => {
       this.frameManager.switchToFrameView(index);
       new Notice(`Switched to Frame ${index}`);
+      this.refreshEditorView(view);
     });
     modal.open();
   }

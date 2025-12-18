@@ -1,6 +1,8 @@
-import { Editor, EditorPosition } from 'obsidian';
+import { Editor, EditorPosition, MarkdownView } from 'obsidian';
 import { Frame } from './types';
 import { FrameParser } from './frame-parser';
+import { EditorView } from '@codemirror/view';
+import { createFrameViewExtension } from './frame-view-extension';
 
 export type ViewMode = 'regular' | 'frame';
 
@@ -9,10 +11,49 @@ export class FrameManager {
   private activeFrameIndex: number = 0;
   private frames: Frame[] = [];
   private editor: Editor | null = null;
+  private view: MarkdownView | null = null;
+  private extensionCompartment: any = null;
 
-  setEditor(editor: Editor) {
+  setEditor(editor: Editor, view?: MarkdownView) {
     this.editor = editor;
+    if (view) {
+      this.view = view;
+      this.setupExtension();
+    }
     this.refreshFrames();
+  }
+
+  private setupExtension() {
+    if (!this.view) return;
+
+    const cmEditor = (this.view as any).editor?.cm as EditorView;
+    if (!cmEditor) return;
+
+    // Create extension that checks our state
+    const extension = createFrameViewExtension(
+      () => this.getActiveFrame(),
+      () => this.currentMode === 'frame'
+    );
+
+    // Store extension compartment for updates
+    this.extensionCompartment = extension;
+  }
+
+  private getActiveFrame(): Frame | null {
+    if (this.activeFrameIndex >= 0 && this.activeFrameIndex < this.frames.length) {
+      return this.frames[this.activeFrameIndex];
+    }
+    return null;
+  }
+
+  private refreshView() {
+    if (!this.view) return;
+    
+    const cmEditor = (this.view as any).editor?.cm as EditorView;
+    if (!cmEditor) return;
+
+    // Force view update by dispatching empty transaction
+    cmEditor.dispatch({});
   }
 
   refreshFrames() {
@@ -63,25 +104,9 @@ export class FrameManager {
    */
   private applyView() {
     if (!this.editor) return;
-
-    if (this.currentMode === 'regular') {
-      // Show everything - remove any hiding
-      this.showAllLines();
-    } else {
-      // Frame mode - show only active frame
-      this.showOnlyFrame(this.activeFrameIndex);
-    }
-  }
-
-  private showAllLines() {
-    // In Obsidian, we can't directly hide lines in the editor
-    // Instead, we'll use a different approach: fold/unfold sections
-    // For now, this is a placeholder - actual implementation will use CodeMirror extensions
-  }
-
-  private showOnlyFrame(frameIndex: number) {
-    // Placeholder for frame view implementation
-    // Will use CodeMirror 6 decorations/extensions to hide lines
+    
+    // Trigger view refresh to apply/remove decorations
+    this.refreshView();
   }
 
   /**

@@ -17,6 +17,8 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.39.4",
     "@types/diff-match-patch": "^1.0.36",
     "diff-match-patch": "^1.0.5"
   }
