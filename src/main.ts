@@ -44,11 +44,9 @@ export default class OldTasksFramesPlugin extends Plugin {
     this.registerEditorExtension([
       createFrameViewExtension(
         () => {
-          const frames = this.frameManager.getFrames();
           const index = this.frameManager.getActiveFrameIndex();
-          const frame = frames[index] || null;
-          console.log('Extension getActiveFrame:', { frames: frames.length, index, frame });
-          return frame;
+          console.log('Extension getActiveFrameIndex:', index);
+          return index;
         },
         () => {
           const mode = this.frameManager.getCurrentMode();
