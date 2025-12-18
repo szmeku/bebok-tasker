@@ -25,6 +25,21 @@
   margin-bottom: 0.5rem;
 }
 
+.promotion-task-content {
+  margin: 0.75rem 0;
+  padding: 0.5rem;
+  background: var(--background-primary);
+  border-left: 3px solid var(--interactive-accent);
+  border-radius: 3px;
+}
+
+.promotion-task-content pre {
+  margin: 0;
+  font-size: 0.9em;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
 .promotion-meta {
   font-size: 0.9em;
   color: var(--text-muted);

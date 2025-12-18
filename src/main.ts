@@ -245,10 +245,19 @@ export default class OldTasksFramesPlugin extends Plugin {
         return;
       }
 
+      // Add task text to suggestions
+      const lines = text.split('\n');
+      const suggestionsWithText = response.promote.map(suggestion => ({
+        ...suggestion,
+        taskText: lines
+          .slice(suggestion.source_task_start_line, suggestion.source_task_end_line + 1)
+          .join('\n'),
+      }));
+
       // Show promotion modal
       const modal = new PromotionModal(
         this.app,
-        response.promote,
+        suggestionsWithText,
         (suggestion, removeOriginal) => {
           this.promoteTask(editor, suggestion, removeOriginal);
         },
@@ -281,9 +290,8 @@ export default class OldTasksFramesPlugin extends Plugin {
     const frames = this.frameManager.getFrames();
     const activeFrame = frames[this.frameManager.getActiveFrameIndex()];
 
-    // Insert at target position (within active frame)
-    const insertLine =
-      activeFrame.startLine + suggestion.target_insert_line_in_active_frame;
+    // Always insert at the START of the active frame (line 0)
+    const insertLine = activeFrame.startLine;
 
     editor.replaceRange(
       taskText + '\n',

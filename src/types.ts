@@ -25,6 +25,7 @@ export interface PromotionSuggestion {
   target_insert_line_in_active_frame: number;
   reason: string;
   confidence: number;
+  taskText?: string; // Added by plugin, not from AI
 }
 
 export interface AIResponse {

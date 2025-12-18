@@ -37,8 +37,14 @@ export class PromotionModal extends Modal {
       // Header
       const headerEl = itemEl.createEl('div', { cls: 'promotion-header' });
       headerEl.createEl('strong', {
-        text: `Frame ${suggestion.source_frame} (Lines ${suggestion.source_task_start_line}-${suggestion.source_task_end_line})`,
+        text: `From Frame ${suggestion.source_frame}`,
       });
+
+      // Task content
+      if (suggestion.taskText) {
+        const taskEl = itemEl.createEl('div', { cls: 'promotion-task-content' });
+        taskEl.createEl('pre', { text: suggestion.taskText });
+      }
 
       // Reason and confidence
       const metaEl = itemEl.createEl('div', { cls: 'promotion-meta' });
