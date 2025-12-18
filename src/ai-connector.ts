@@ -54,6 +54,8 @@ Consider:
 - Dependencies
 - Priority/urgency
 - Stale/irrelevant tasks to ignore
+- Tasks notes/somehow related
+- Don't hesitate to promote multiple tasks
 
 Respond with ONLY valid JSON in this exact format:
 {

@@ -228,6 +228,21 @@ export default class OldTasksFramesPlugin extends Plugin {
       }
     }
 
+    console.log('AI Suggestions Debug:', {
+      frames: frames.map((f, i) => ({
+        index: i,
+        startLine: f.startLine,
+        endLine: f.endLine,
+        content: text.split('\n').slice(f.startLine, f.endLine + 1),
+      })),
+      currentFrameIndex: activeFrameIndex,
+      currentTasks: currentTasks.map(t => ({ lines: `${t.startLine}-${t.endLine}`, text: t.text })),
+      olderFramesTasks: Array.from(olderFramesTasks.entries()).map(([frameIdx, tasks]) => ({
+        frame: frameIdx,
+        tasks: tasks.map(t => ({ lines: `${t.startLine}-${t.endLine}`, text: t.text })),
+      })),
+    });
+
     if (olderFramesTasks.size === 0) {
       new Notice('No tasks in older frames');
       return;
