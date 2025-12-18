@@ -49,13 +49,15 @@ Current frame (Frame 0) tasks:
     });
 
     prompt += `\n\nAnalyze these tasks and suggest which tasks from older frames should be promoted to Frame 0.
-Consider:
-- Duplicates or continuations
-- Dependencies
-- Priority/urgency
-- Stale/irrelevant tasks to ignore
-- Tasks notes/somehow related
-- Don't hesitate to promote multiple tasks
+
+IMPORTANT: Be aggressive about promoting tasks. Consider:
+- Duplicates: Promote as reminders if they appear in older frames (they were forgotten/postponed)
+- Related tasks: Promote tasks that are related to current frame tasks
+- Continuations: Promote tasks that continue or depend on current tasks
+- Priority/urgency: Promote any task that seems important
+- Only ignore truly stale/irrelevant/completed tasks
+
+When in doubt, PROMOTE rather than ignore. Multiple promotions are encouraged.
 
 Respond with ONLY valid JSON in this exact format:
 {
@@ -207,7 +209,9 @@ Respond with ONLY valid JSON in this exact format:
 
       const data = response.json;
       console.log('OpenRouter success, choices:', data.choices?.length);
-      return this.parseAIResponse(data.choices[0].message.content);
+      const content = data.choices[0].message.content;
+      console.log('AI response content:', content);
+      return this.parseAIResponse(content);
     } catch (error) {
       console.error('OpenRouter request failed:', error);
       throw error;
@@ -215,17 +219,22 @@ Respond with ONLY valid JSON in this exact format:
   }
 
   private parseAIResponse(text: string): AIResponse {
+    console.log('Parsing AI response, length:', text.length);
+    
     // Extract JSON from response (might be wrapped in markdown code blocks)
     const jsonMatch = text.match(/```json\s*([\s\S]*?)\s*```/) || text.match(/\{[\s\S]*\}/);
     
     if (!jsonMatch) {
+      console.error('No JSON match found in text:', text.substring(0, 500));
       throw new Error('No valid JSON found in AI response');
     }
 
     const jsonText = jsonMatch[1] || jsonMatch[0];
+    console.log('Extracted JSON:', jsonText);
     
     try {
       const parsed = JSON.parse(jsonText);
+      console.log('Parsed AI response:', parsed);
       
       // Validate structure
       if (!parsed.promote || !Array.isArray(parsed.promote)) {
@@ -238,6 +247,7 @@ Respond with ONLY valid JSON in this exact format:
       return parsed as AIResponse;
     } catch (error) {
       console.error('Failed to parse AI response:', error);
+      console.error('JSON text was:', jsonText);
       throw new Error('Invalid JSON in AI response');
     }
   }
