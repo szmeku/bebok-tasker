@@ -283,6 +283,11 @@ export default class OldTasksFramesPlugin extends Plugin {
   }
 
   private onEditorChange(editor: Editor) {
+    // Update frame manager's full text when in frame mode
+    if (this.frameManager.getCurrentMode() === 'frame') {
+      this.frameManager.updateFrameContent(editor.getValue());
+    }
+
     // Debounce line tracking updates
     if (this.debounceTimer) {
       clearTimeout(this.debounceTimer);

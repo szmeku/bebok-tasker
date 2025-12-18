@@ -30,14 +30,16 @@ Markers look like:
 
 ### Switching Views
 
-- **Regular Mode**: See the entire file normally
-- **Frame Mode**: See only one frame at a time
+- **Regular Mode**: See the entire file normally (all frames visible)
+- **Frame Mode**: See only one frame at a time (other frames hidden)
 
-Use the command palette:
-- "Toggle Regular/Frame View"
-- "Switch Frame..." - opens a picker
-- "Jump to Next/Newer Frame"
-- "Jump to Previous/Older Frame"
+**Important:** When you create a new frame with "New Frame", it automatically switches to Frame Mode showing only Frame 0 (newest). Use "Toggle Regular/Frame View" to see all content again.
+
+Use the command palette (`Ctrl+P`):
+- **"Toggle Regular/Frame View"** - Switch between seeing all content and single frame
+- **"Switch Frame..."** - Opens a picker to select which frame to view
+- **"Jump to Next/Newer Frame"** - Navigate to newer frame
+- **"Jump to Previous/Older Frame"** - Navigate to older frame
 
 ### AI Task Promotion
 
