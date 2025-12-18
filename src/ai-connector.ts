@@ -147,6 +147,29 @@ Respond with ONLY valid JSON in this exact format:
   private async requestOpenRouter(prompt: string): Promise<AIResponse> {
     const url = `${this.settings.aiBaseUrl}/chat/completions`;
     
+    const requestBody = {
+      model: this.settings.aiModelName,
+      messages: [
+        {
+          role: 'system',
+          content: 'You are a task management assistant. Respond only with valid JSON.',
+        },
+        {
+          role: 'user',
+          content: prompt,
+        },
+      ],
+      temperature: this.settings.aiTemperature,
+      max_tokens: this.settings.aiMaxTokens,
+    };
+
+    console.log('OpenRouter request:', {
+      url,
+      model: this.settings.aiModelName,
+      hasApiKey: !!this.settings.aiApiKey,
+      apiKeyPrefix: this.settings.aiApiKey.substring(0, 10),
+    });
+    
     try {
       const response = await requestUrl({
         url,
@@ -157,28 +180,29 @@ Respond with ONLY valid JSON in this exact format:
           'HTTP-Referer': 'https://github.com/yourusername/bebok-tasker',
           'X-Title': 'Old Tasks Frames',
         },
-        body: JSON.stringify({
-          model: this.settings.aiModelName,
-          messages: [
-            {
-              role: 'system',
-              content: 'You are a task management assistant. Respond only with valid JSON.',
-            },
-            {
-              role: 'user',
-              content: prompt,
-            },
-          ],
-          temperature: this.settings.aiTemperature,
-          max_tokens: this.settings.aiMaxTokens,
-        }),
+        body: JSON.stringify(requestBody),
       });
 
+      console.log('OpenRouter response status:', response.status);
       const data = response.json;
+      console.log('OpenRouter response data:', data);
       return this.parseAIResponse(data.choices[0].message.content);
     } catch (error) {
       console.error('OpenRouter request failed:', error);
-      throw new Error(`AI request failed: ${error.message}`);
+      console.error('Error details:', {
+        message: error.message,
+        status: error.status,
+        response: error.response,
+      });
+      
+      // Try to parse error response
+      try {
+        const errorData = JSON.parse(error.response);
+        console.error('OpenRouter error response:', errorData);
+        throw new Error(`OpenRouter API error: ${errorData.error?.message || JSON.stringify(errorData)}`);
+      } catch (parseError) {
+        throw new Error(`AI request failed: ${error.message}`);
+      }
     }
   }
 

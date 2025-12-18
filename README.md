@@ -61,12 +61,16 @@ The plugin tracks when each line was last edited using diff-match-patch. This me
 
 ## Settings
 
-- **AI Provider**: Choose Ollama (local) or OpenAI-compatible
-- **AI Base URL**: Endpoint URL (e.g., `http://localhost:11434`)
-- **Model Name**: Model to use (e.g., `qwen2.5`)
-- **API Key**: If required by provider
+- **AI Provider**: OpenRouter (recommended), Ollama (local), or OpenAI-compatible
+- **AI Base URL**: 
+  - OpenRouter: `https://openrouter.ai/api/v1`
+  - Ollama: `http://localhost:11434`
+- **Model Name**: 
+  - OpenRouter: `anthropic/claude-3.5-sonnet`, `google/gemini-2.0-flash-exp`, etc.
+  - Ollama: `qwen2.5`, `llama3`, etc.
+- **API Key**: Required for OpenRouter/OpenAI (get from openrouter.ai/keys)
 - **Max Tokens**: Maximum tokens for AI response
-- **Temperature**: AI temperature (0.0-1.0)
+- **Temperature**: AI temperature (0.0-1.0, lower = more deterministic)
 - **Auto-suggest on Frame 0**: Automatically run AI suggestions when switching to newest frame
 - **Accept * bullets**: Also recognize `* [ ]` as task checkboxes
 

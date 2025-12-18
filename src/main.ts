@@ -98,7 +98,7 @@ export default class OldTasksFramesPlugin extends Plugin {
           this.refreshEditorView(view);
         }
       },
-      hotkeys: [{ modifiers: ['Ctrl'], key: 'Enter' }],
+      hotkeys: [{ modifiers: ['Ctrl', 'Shift'], key: 'Enter' }],
     });
 
     // Toggle mode
