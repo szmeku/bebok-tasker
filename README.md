@@ -14,14 +14,7 @@ Work in a single `.md` file, but slice it into multiple "frames" using `old_task
 
 ### Creating Frames
 
-Use the "New Frame (clean workspace)" command to insert a new frame marker. This creates a clean workspace above the marker, pushing older content below.
-
-**To set up Ctrl+Enter hotkey:**
-1. Go to Settings → Hotkeys
-2. Search for "New Frame (clean workspace)"
-3. Click "+" and press `Ctrl+Enter` (or `Cmd+Enter` on Mac)
-
-Or use the command palette (`Ctrl+P`) and search for "New Frame".
+Press `Ctrl+Enter` to insert a new frame marker. This creates a clean workspace above the marker, pushing older content below.
 
 Markers look like:
 ```html
