@@ -59,11 +59,79 @@ The plugin tracks when each line was last edited using diff-match-patch. This me
 - **Auto-suggest on Frame 0**: Automatically run AI suggestions when switching to newest frame
 - **Accept * bullets**: Also recognize `* [ ]` as task checkboxes
 
-## Installation
+## Installation & Testing
 
-1. Copy plugin files to `.obsidian/plugins/old-tasks-frames/`
-2. Enable the plugin in Obsidian settings
-3. Configure AI settings if you want to use task promotion
+### Method 1: Manual Installation (for testing)
+
+1. **Build the plugin:**
+   ```bash
+   npm install
+   npm run build
+   ```
+
+2. **Locate your Obsidian vault's plugin directory:**
+   - Navigate to your vault folder
+   - Find or create: `.obsidian/plugins/`
+
+3. **Copy plugin files:**
+   ```bash
+   # Create plugin directory
+   mkdir -p /path/to/your/vault/.obsidian/plugins/old-tasks-frames
+   
+   # Copy required files
+   cp main.js /path/to/your/vault/.obsidian/plugins/old-tasks-frames/
+   cp manifest.json /path/to/your/vault/.obsidian/plugins/old-tasks-frames/
+   cp src/styles.css /path/to/your/vault/.obsidian/plugins/old-tasks-frames/styles.css
+   ```
+
+4. **Enable the plugin:**
+   - Open Obsidian
+   - Go to Settings → Community plugins
+   - Disable "Safe mode" if enabled
+   - Find "Old Tasks Frames" in the list
+   - Toggle it on
+
+5. **Configure AI settings (optional):**
+   - Go to Settings → Old Tasks Frames
+   - Set AI provider (Ollama or OpenAI-compatible)
+   - Configure base URL (e.g., `http://localhost:11434` for Ollama)
+   - Set model name (e.g., `qwen2.5`)
+
+### Method 2: Development Setup (hot reload)
+
+1. **Clone/symlink to plugins directory:**
+   ```bash
+   cd /path/to/your/vault/.obsidian/plugins/
+   ln -s /path/to/bebok-tasker old-tasks-frames
+   ```
+
+2. **Build in watch mode:**
+   ```bash
+   npm run dev
+   ```
+
+3. **Reload plugin in Obsidian:**
+   - Use Ctrl+R (or Cmd+R on Mac) to reload Obsidian
+   - Or toggle plugin off/on in settings
+
+### Testing Checklist
+
+- [ ] Create a new markdown file in your vault
+- [ ] Press `Ctrl+Enter` to create first frame marker
+- [ ] Add some tasks: `- [ ] Task 1`, `- [ ] Task 2`
+- [ ] Press `Ctrl+Enter` again to create second frame
+- [ ] Open command palette (Ctrl+P) and try:
+  - "Toggle Regular/Frame View"
+  - "Switch Frame..."
+  - "Jump to Next/Newer Frame"
+  - "Jump to Previous/Older Frame"
+- [ ] If you have Ollama running:
+  - Run "AI: Suggest Promotions"
+  - Check promotion suggestions modal
+- [ ] Verify markers are visible in source mode:
+  ```html
+  <!-- old_tasks id=... created=... -->
+  ```
 
 ## Building
 
