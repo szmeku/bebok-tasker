@@ -34,10 +34,10 @@ export class SettingsTab extends PluginSettingTab {
     // Base URL
     new Setting(containerEl)
       .setName('AI Base URL')
-      .setDesc('Base URL for AI API (OpenRouter: https://openrouter.ai/api/v1, Ollama: http://localhost:11434)')
+      .setDesc('Base URL for AI API (OpenRouter: https://openrouter.ai, Ollama: http://localhost:11434)')
       .addText(text =>
         text
-          .setPlaceholder('https://openrouter.ai/api/v1')
+          .setPlaceholder('https://openrouter.ai')
           .setValue(this.plugin.settings.aiBaseUrl)
           .onChange(async value => {
             this.plugin.settings.aiBaseUrl = value;
