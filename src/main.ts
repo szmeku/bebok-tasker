@@ -69,11 +69,11 @@ export default class OldTasksFramesPlugin extends Plugin {
       })
     );
 
-    console.log('Old Tasks Frames plugin loaded');
+    console.log('Bebok Tasker plugin loaded');
   }
 
   onunload() {
-    console.log('Old Tasks Frames plugin unloaded');
+    console.log('Bebok Tasker plugin unloaded');
   }
 
   async loadSettings() {

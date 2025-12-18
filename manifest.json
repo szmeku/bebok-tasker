@@ -1,9 +1,9 @@
 {
-  "id": "old-tasks-frames",
-  "name": "Old Tasks Frames",
+  "id": "bebok-tasker",
+  "name": "Bebok Tasker",
   "version": "1.0.0",
   "minAppVersion": "0.15.0",
-  "description": "Work in frames using old_tasks markers. Switch views, create clean workspaces with Ctrl+Enter, and promote tasks from older frames with AI.",
+  "description": "Work in frames using old_tasks markers. Switch views, create clean workspaces with Ctrl+Shift+Enter, and promote tasks from older frames with AI.",
   "author": "Simon",
   "authorUrl": "",
   "isDesktopOnly": false

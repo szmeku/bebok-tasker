@@ -1,0 +1,28 @@
+1
+00:00:00,000 --> 00:00:07,000
+I open my Obsidian task list and get overwhelmed by the number of tasks.
+
+2
+00:00:07,000 --> 00:00:10,000
+Let’s clean up my workspace.
+
+3
+00:00:10,000 --> 00:00:19,000
+Now I’m adding today’s tasks.
+
+4
+00:00:20,000 --> 00:00:44,000
+Let’s check whether I had similar tasks in the past. Loading…
+
+5
+00:00:44,000 --> 00:00:50,000
+There are a few. Let’s choose the relevant ones.
+
+6
+00:00:50,000 --> 00:01:05,000
+Now I’m working through my tasks.
+
+7
+00:01:05,000 --> 99:59:59,999
+Finally, I can review my older tasks.
+

@@ -1,0 +1,7 @@
+"I open my Obsidian task list and get overwhelmed by the number of tasks."
+"Let’s clean up my workspace."
+"Now I’m adding today’s tasks."
+"Let’s check whether I had similar tasks in the past."
+"There are a few. Let’s choose the relevant ones."
+"Now I’m working through my tasks."
+"Finally, I can review my older tasks."

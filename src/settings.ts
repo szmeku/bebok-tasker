@@ -13,7 +13,7 @@ export class SettingsTab extends PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
 
-    containerEl.createEl('h2', { text: 'Old Tasks Frames Settings' });
+    containerEl.createEl('h2', { text: 'Bebok Tasker Settings' });
 
     // AI Provider
     new Setting(containerEl)

@@ -1,4 +1,4 @@
-# Old Tasks Frames - Obsidian Plugin
+# Bebok Tasker - Obsidian Plugin
 
 Work in a single `.md` file, but slice it into multiple "frames" using `old_tasks` markers so you can switch views and only see (and edit) one frame at a time.
 
@@ -49,7 +49,7 @@ The AI analyzes:
 
 **OpenRouter Setup:**
 1. Get API key from [openrouter.ai/keys](https://openrouter.ai/keys)
-2. Go to Settings → Old Tasks Frames
+2. Go to Settings → Bebok Tasker
 3. Set Provider: OpenRouter
 4. Base URL: `https://openrouter.ai/api/v1`
 5. Model: `anthropic/claude-3.5-sonnet` (or `google/gemini-2.0-flash-exp` for free)
@@ -91,23 +91,23 @@ The plugin tracks when each line was last edited using diff-match-patch. This me
 3. **Copy plugin files:**
    ```bash
    # Create plugin directory
-   mkdir -p /path/to/your/vault/.obsidian/plugins/old-tasks-frames
+   mkdir -p /path/to/your/vault/.obsidian/plugins/bebok-tasker
    
    # Copy required files
-   cp main.js /path/to/your/vault/.obsidian/plugins/old-tasks-frames/
-   cp manifest.json /path/to/your/vault/.obsidian/plugins/old-tasks-frames/
-   cp src/styles.css /path/to/your/vault/.obsidian/plugins/old-tasks-frames/styles.css
+   cp main.js /path/to/your/vault/.obsidian/plugins/bebok-tasker/
+   cp manifest.json /path/to/your/vault/.obsidian/plugins/bebok-tasker/
+   cp src/styles.css /path/to/your/vault/.obsidian/plugins/bebok-tasker/styles.css
    ```
 
 4. **Enable the plugin:**
    - Open Obsidian
    - Go to Settings → Community plugins
    - Disable "Safe mode" if enabled
-   - Find "Old Tasks Frames" in the list
+   - Find "Bebok Tasker" in the list
    - Toggle it on
 
 5. **Configure AI settings (optional):**
-   - Go to Settings → Old Tasks Frames
+   - Go to Settings → Bebok Tasker
    - Set AI provider (Ollama or OpenAI-compatible)
    - Configure base URL (e.g., `http://localhost:11434` for Ollama)
    - Set model name (e.g., `qwen2.5`)
@@ -117,7 +117,7 @@ The plugin tracks when each line was last edited using diff-match-patch. This me
 1. **Clone/symlink to plugins directory:**
    ```bash
    cd /path/to/your/vault/.obsidian/plugins/
-   ln -s /path/to/bebok-tasker old-tasks-frames
+   ln -s /path/to/bebok-tasker bebok-tasker
    ```
 
 2. **Build in watch mode:**
