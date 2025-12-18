@@ -34,7 +34,10 @@ Use the command palette:
 
 ### AI Task Promotion
 
-Configure AI settings in plugin settings (Ollama or OpenAI-compatible endpoint).
+Configure AI settings in plugin settings:
+- **OpenRouter** (recommended): Access to Claude, GPT-4, Gemini, etc.
+- **Ollama** (local): Run models locally
+- **OpenAI-compatible**: Any OpenAI API compatible endpoint
 
 Run "AI: Suggest Promotions" to get suggestions for promoting tasks from older frames to the current frame.
 
@@ -43,6 +46,14 @@ The AI analyzes:
 - Dependencies
 - Priority/urgency
 - Stale/irrelevant tasks
+
+**OpenRouter Setup:**
+1. Get API key from [openrouter.ai/keys](https://openrouter.ai/keys)
+2. Go to Settings → Old Tasks Frames
+3. Set Provider: OpenRouter
+4. Base URL: `https://openrouter.ai/api/v1`
+5. Model: `anthropic/claude-3.5-sonnet` (or `google/gemini-2.0-flash-exp` for free)
+6. Paste your API key
 
 ### Line Edit Tracking
 

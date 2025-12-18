@@ -48,7 +48,7 @@ export interface FileMetadata {
 }
 
 export interface PluginSettings {
-  aiProvider: 'ollama' | 'openai';
+  aiProvider: 'ollama' | 'openai' | 'openrouter';
   aiBaseUrl: string;
   aiModelName: string;
   aiApiKey: string;
@@ -59,9 +59,9 @@ export interface PluginSettings {
 }
 
 export const DEFAULT_SETTINGS: PluginSettings = {
-  aiProvider: 'ollama',
-  aiBaseUrl: 'http://localhost:11434',
-  aiModelName: 'qwen2.5',
+  aiProvider: 'openrouter',
+  aiBaseUrl: 'https://openrouter.ai/api/v1',
+  aiModelName: 'anthropic/claude-3.5-sonnet',
   aiApiKey: '',
   aiMaxTokens: 2000,
   aiTemperature: 0.3,

@@ -18,14 +18,15 @@ export class SettingsTab extends PluginSettingTab {
     // AI Provider
     new Setting(containerEl)
       .setName('AI Provider')
-      .setDesc('Choose between Ollama (local) or OpenAI-compatible endpoint')
+      .setDesc('Choose AI provider: OpenRouter (recommended), Ollama (local), or OpenAI-compatible')
       .addDropdown(dropdown =>
         dropdown
-          .addOption('ollama', 'Ollama')
+          .addOption('openrouter', 'OpenRouter')
+          .addOption('ollama', 'Ollama (local)')
           .addOption('openai', 'OpenAI-compatible')
           .setValue(this.plugin.settings.aiProvider)
           .onChange(async value => {
-            this.plugin.settings.aiProvider = value as 'ollama' | 'openai';
+            this.plugin.settings.aiProvider = value as 'ollama' | 'openai' | 'openrouter';
             await this.plugin.saveSettings();
           })
       );
@@ -33,10 +34,10 @@ export class SettingsTab extends PluginSettingTab {
     // Base URL
     new Setting(containerEl)
       .setName('AI Base URL')
-      .setDesc('Base URL for AI API (e.g., http://localhost:11434 for Ollama)')
+      .setDesc('Base URL for AI API (OpenRouter: https://openrouter.ai/api/v1, Ollama: http://localhost:11434)')
       .addText(text =>
         text
-          .setPlaceholder('http://localhost:11434')
+          .setPlaceholder('https://openrouter.ai/api/v1')
           .setValue(this.plugin.settings.aiBaseUrl)
           .onChange(async value => {
             this.plugin.settings.aiBaseUrl = value;
@@ -47,10 +48,10 @@ export class SettingsTab extends PluginSettingTab {
     // Model Name
     new Setting(containerEl)
       .setName('Model Name')
-      .setDesc('AI model to use (e.g., qwen2.5, gpt-4)')
+      .setDesc('AI model to use (OpenRouter: anthropic/claude-3.5-sonnet, google/gemini-2.0-flash-exp, etc.)')
       .addText(text =>
         text
-          .setPlaceholder('qwen2.5')
+          .setPlaceholder('anthropic/claude-3.5-sonnet')
           .setValue(this.plugin.settings.aiModelName)
           .onChange(async value => {
             this.plugin.settings.aiModelName = value;
@@ -61,10 +62,10 @@ export class SettingsTab extends PluginSettingTab {
     // API Key
     new Setting(containerEl)
       .setName('API Key')
-      .setDesc('API key (if required by provider)')
+      .setDesc('API key (required for OpenRouter and OpenAI, get from openrouter.ai/keys)')
       .addText(text =>
         text
-          .setPlaceholder('sk-...')
+          .setPlaceholder('sk-or-v1-...')
           .setValue(this.plugin.settings.aiApiKey)
           .onChange(async value => {
             this.plugin.settings.aiApiKey = value;

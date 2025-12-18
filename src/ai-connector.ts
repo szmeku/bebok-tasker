@@ -15,6 +15,8 @@ export class AIConnector {
 
     if (this.settings.aiProvider === 'ollama') {
       return this.requestOllama(prompt);
+    } else if (this.settings.aiProvider === 'openrouter') {
+      return this.requestOpenRouter(prompt);
     } else {
       return this.requestOpenAI(prompt);
     }
@@ -138,6 +140,44 @@ Respond with ONLY valid JSON in this exact format:
       return this.parseAIResponse(data.choices[0].message.content);
     } catch (error) {
       console.error('OpenAI request failed:', error);
+      throw new Error(`AI request failed: ${error.message}`);
+    }
+  }
+
+  private async requestOpenRouter(prompt: string): Promise<AIResponse> {
+    const url = `${this.settings.aiBaseUrl}/chat/completions`;
+    
+    try {
+      const response = await requestUrl({
+        url,
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${this.settings.aiApiKey}`,
+          'HTTP-Referer': 'https://github.com/yourusername/bebok-tasker',
+          'X-Title': 'Old Tasks Frames',
+        },
+        body: JSON.stringify({
+          model: this.settings.aiModelName,
+          messages: [
+            {
+              role: 'system',
+              content: 'You are a task management assistant. Respond only with valid JSON.',
+            },
+            {
+              role: 'user',
+              content: prompt,
+            },
+          ],
+          temperature: this.settings.aiTemperature,
+          max_tokens: this.settings.aiMaxTokens,
+        }),
+      });
+
+      const data = response.json;
+      return this.parseAIResponse(data.choices[0].message.content);
+    } catch (error) {
+      console.error('OpenRouter request failed:', error);
       throw new Error(`AI request failed: ${error.message}`);
     }
   }
